@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPC Brain · maze visualizer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>MPC Brain<span class="dim"> · maze visualizer</span></h1>
+    <div class="meta">
+        <span id="status-dot" class="dot"></span>
+        <span id="status-text">connecting…</span>
+        <span class="sep">·</span>
+        <span id="loop-iter">loop 0</span>
+        <span class="sep">·</span>
+        <span id="step-counter">step 0</span>
+    </div>
+</header>
+
+<main>
+    <section class="maze-panel">
+        <canvas id="maze-canvas"></canvas>
+    </section>
+
+    <section class="metrics-panel">
+        <div class="phase-indicator">
+            <div id="phase-letter" class="r">·</div>
+            <div id="phase-name">init</div>
+        </div>
+
+        <div class="kv-card">
+            <h3>dynamical gate</h3>
+            <div class="kv"><span>τ_E</span><span id="tau-value">—</span></div>
+            <div class="kv"><span>pinned</span><span id="pinned-value">no</span></div>
+            <div class="kv"><span>FDR slope</span><span id="slope-value">—</span></div>
+            <div class="kv"><span>releases</span><span id="release-count">0</span></div>
+        </div>
+
+        <div class="chart-card">
+            <h3>energy E(v)</h3>
+            <canvas id="energy-chart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>τ_E (log)</h3>
+            <canvas id="tau-chart"></canvas>
+        </div>
+
+        <div class="action-log">
+            <h3>actions / events</h3>
+            <ul id="action-list"></ul>
+        </div>
+
+        <div class="kv-card">
+            <h3>cluster</h3>
+            <div class="kv"><span>cells visited</span><span id="cells-visited">0</span></div>
+            <div class="kv"><span>handles</span><span id="handle-count">0</span></div>
+            <div class="kv"><span>budget</span><span id="budget-value">—</span></div>
+            <div class="kv"><span>commits</span><span id="commit-count">0</span></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="controls">
+        <label>maze <input type="number" id="size-input" min="3" max="40" value="7"></label>
+        <label>steps <input type="number" id="steps-input" min="100" max="10000" value="1500"></label>
+        <label>rate <input type="number" id="rate-input" min="10" max="500" value="100"> Hz</label>
+        <label><input type="checkbox" id="loop-checkbox" checked> loop</label>
+        <button id="restart-btn">restart</button>
+    </div>
+    <div class="legend">
+        <span class="leg c">C committed</span>
+        <span class="leg s">S suspended</span>
+        <span class="leg k">K conflict</span>
+        <span class="leg r">R reset</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/static/visualizer.js"></script>
+
+</body>
+</html>
